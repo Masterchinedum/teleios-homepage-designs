@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teleios Bible School · Homepage design proposals</title>
+<meta name="description" content="Five homepage design directions for Teleios Bible School. Open each one, then choose the direction you prefer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #f6f5f2; --card: #fff; --ink: #141414; --muted: #66645f; --line: #e3e0d9; --accent: #141414; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.wrap { width: min(1240px, 100% - 40px); margin-inline: auto; }
+header { padding: clamp(48px, 7vw, 96px) 0 40px; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 400 clamp(40px, 5.6vw, 76px)/1.02 "Newsreader", Georgia, serif; letter-spacing: -.02em; margin: 14px 0 20px; max-width: 14em; }
+h1 i { font-style: italic; }
+.intro { font-size: 18px; color: #3e3c38; max-width: 40em; margin: 0; }
+.how { margin-top: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 900px; }
+.how div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; font-size: 15px; }
+.how b { display: block; font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+@media (max-width: 760px) { .how { grid-template-columns: 1fr; } }
+main { padding-bottom: 96px; }
+.options { display: grid; gap: 28px; }
+.option { display: grid; grid-template-columns: 1.35fr 1fr; background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+.preview { position: relative; display: block; background: #ddd; aspect-ratio: 16 / 10; overflow: hidden; border-right: 1px solid var(--line); }
+.preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .4s; }
+.preview:hover img { transform: scale(1.02); }
+.preview::after { content: "Open full page ↗"; position: absolute; right: 14px; bottom: 14px; background: rgba(20,20,20,.86); color: #fff; font-size: 13px; font-weight: 600; padding: 9px 14px; border-radius: 999px; opacity: 0; transform: translateY(6px); transition: .2s; }
+.preview:hover::after, .preview:focus-visible::after { opacity: 1; transform: none; }
+.info { padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; }
+.letter { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font: 600 18px "Inter", sans-serif; }
+.info h2 { font: 400 38px/1.05 "Newsreader", Georgia, serif; letter-spacing: -.015em; margin: 18px 0 6px; }
+.mood { font-size: 14px; font-weight: 600; color: var(--muted); margin: 0 0 16px; }
+.info p { margin: 0 0 18px; color: #3e3c38; }
+.swatches { display: flex; gap: 8px; margin: 4px 0 18px; }
+.swatches span { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(0,0,0,.1); }
+dl { margin: 0 0 24px; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 14.5px; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+.actions { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1.5px solid var(--ink); }
+.btn.dark { background: var(--ink); color: #fff; }
+.btn:hover { opacity: .85; }
+@media (max-width: 900px) { .option { grid-template-columns: 1fr; } .preview { border-right: 0; border-bottom: 1px solid var(--line); } }
+footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="eyebrow">Teleios Bible School · Homepage design</span>
+    <h1>Five directions for the new website. <i>Which one feels like Teleios?</i></h1>
+    <p class="intro">Every option shows the same homepage content: the three programmes, campus and online study, the course outline, giving and admissions. That way you are choosing the look and feel, not the words. Wording, colours and photos can all be adjusted after you choose.</p>
+    <div class="how">
+      <div><b>1 · Look</b>Open each design and scroll through it, on your phone as well as a computer.</div>
+      <div><b>2 · Choose</b>Pick the direction you prefer. Combining parts of two is fine too.</div>
+      <div><b>3 · Reply</b>Send us the letter (A to E) and anything you would change.</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap options">
+    <article class="option">
+      <a class="preview" href="a-scriptorium.html" aria-label="Open design A, Scriptorium"><img src="previews/a-scriptorium.jpg" alt="" width="800" height="500" loading="lazy"></a>
+      <div class="info">
+        <span class="letter">A</span>
+        <h2>Scriptorium</h2>
+        <p class="mood">Scholarly · timeless · trustworthy</p>
+        <p>An illuminated manuscript set by a modern press. Parchment, deep ink and oxblood red, with classic serif lettering and the Greek word τέλειος at the heart of the page. It says: a serious school with deep roots.</p>
+        <div class="swatches" aria-label="Colours"><span style="background:#f4eee3"></span><span style="background:#1d1a16"></span><span style="background:#7c1d1d"></span><span style="background:#a8834a"></span></div>
+        <dl><dt>Type</dt><dd>Cormorant Garamond, Libre Franklin</dd><dt>Best for</dt><dd>A traditional, academic reputation</dd></dl>
+        <div class="actions"><a class="btn dark" href="a-scriptorium.html">Open design A</a></div>
+      </div>
+    </article>
+
+    <article class="option">
+      <a class="preview" href="b-growth-rings.html" aria-label="Open design B, Growth Rings"><img src="previews/b-growth-rings.jpg" alt="" width="800" height="500" loading="lazy"></a>
+      <div class="info">
+        <span class="letter">B</span>
+        <h2>Growth Rings</h2>
+        <p class="mood">Warm · hopeful · alive</p>
+        <p>Maturity is growth you can see, like the rings of a tree. Each programme is a ring around the one before it. Deep forest green, warm bone and ripe gold, with soft rounded shapes that feel welcoming.</p>
+        <div class="swatches" aria-label="Colours"><span style="background:#123a2c"></span><span style="background:#f5f1e8"></span><span style="background:#3f6b4f"></span><span style="background:#d9a441"></span></div>
+        <dl><dt>Type</dt><dd>Fraunces, Manrope</dd><dt>Best for</dt><dd>A warm, pastoral, growth-focused school</dd></dl>
+        <div class="actions"><a class="btn dark" href="b-growth-rings.html">Open design B</a></div>
+      </div>
+    </article>
+
+    <article class="option">
+      <a class="preview" href="c-into-the-light.html" aria-label="Open design C, Into the Light"><img src="previews/c-into-the-light.jpg" alt="" width="800" height="500" loading="lazy"></a>
+      <div class="info">
+        <span class="letter">C</span>
+        <h2>Into the Light</h2>
+        <p class="mood">Bold · current · energetic</p>
+        <p>Walking out of the dark into full daylight. Midnight blue with a glowing sunrise, big confident headlines and a modern grid. Made for a younger generation that wants depth, presented with energy.</p>
+        <div class="swatches" aria-label="Colours"><span style="background:#070b1d"></span><span style="background:#ffb547"></span><span style="background:#ff6b5a"></span><span style="background:#8d6bff"></span></div>
+        <dl><dt>Type</dt><dd>Bricolage Grotesque, Instrument Serif, Inter</dd><dt>Best for</dt><dd>Reaching young adults and online students</dd></dl>
+        <div class="actions"><a class="btn dark" href="c-into-the-light.html">Open design C</a></div>
+      </div>
+    </article>
+
+    <article class="option">
+      <a class="preview" href="d-index.html" aria-label="Open design D, Index"><img src="previews/d-index.jpg" alt="" width="800" height="500" loading="lazy"></a>
+      <div class="info">
+        <span class="letter">D</span>
+        <h2>Index</h2>
+        <p class="mood">Clear · modern · institutional</p>
+        <p>Clarity as a form of respect. A precise Swiss-style grid, numbered sections and one strong cobalt blue. Programmes read like a well-organised prospectus, and the full course list can be filtered.</p>
+        <div class="swatches" aria-label="Colours"><span style="background:#f2f0ea"></span><span style="background:#0d0d0d"></span><span style="background:#2340ff"></span><span style="background:#fbfaf7"></span></div>
+        <dl><dt>Type</dt><dd>Archivo, IBM Plex Mono</dd><dt>Best for</dt><dd>A modern, well-run, professional image</dd></dl>
+        <div class="actions"><a class="btn dark" href="d-index.html">Open design D</a></div>
+      </div>
+    </article>
+
+    <article class="option">
+      <a class="preview" href="e-adire.html" aria-label="Open design E, Adire"><img src="previews/e-adire.jpg" alt="" width="800" height="500" loading="lazy"></a>
+      <div class="info">
+        <span class="letter">E</span>
+        <h2>Adire</h2>
+        <p class="mood">Local · proud · joyful</p>
+        <p>Inspired by Lagos adire cloth: panels with their own patterns, sewn into one garment, like many lives “fitly joined together” in one body. Indigo, cream, terracotta and gold. Rooted in place, open to the nations.</p>
+        <div class="swatches" aria-label="Colours"><span style="background:#1c2a6b"></span><span style="background:#f6eee1"></span><span style="background:#c4512f"></span><span style="background:#e8a838"></span></div>
+        <dl><dt>Type</dt><dd>DM Serif Display, Plus Jakarta Sans</dd><dt>Best for</dt><dd>A strong Nigerian identity with warmth</dd></dl>
+        <div class="actions"><a class="btn dark" href="e-adire.html">Open design E</a></div>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">These are design proposals, not the finished website. Buttons and links inside the designs are for show. Contact details and photos will be added once the direction is chosen.</div>
+</footer>
+
+</body>
+</html>

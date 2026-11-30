@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teleios Bible School · Design C: Into the Light</title>
+<meta name="description" content="Homepage design proposal C for Teleios Bible School: a bold, contemporary direction with a dawn-light glow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Direction C — Into the Light.
+   Idea: maturity as walking out of the dark into full daylight (Proverbs 4:18). Midnight blue,
+   a dawn glow (amber → coral → violet), bold grotesk headlines with an elegant serif voice.
+   Energetic and current: for a generation that wants depth, not dust. */
+:root {
+  --night: #070b1d;
+  --night-2: #0d1430;
+  --night-3: #151e45;
+  --line: rgba(255,255,255,.1);
+  --text: #eef0fb;
+  --muted: #9aa3c7;
+  --amber: #ffb547;
+  --coral: #ff6b5a;
+  --violet: #8d6bff;
+  --dawn: linear-gradient(120deg, #ffb547 0%, #ff6b5a 45%, #8d6bff 100%);
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "Inter", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--night); color: var(--text); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+h1, h2, h3, blockquote { text-wrap: balance; }
+svg { display: block; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 8px; }
+.wrap { width: min(1260px, 100% - 40px); margin-inline: auto; }
+.glow-text { background: var(--dawn); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.serif { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+.label { display: inline-flex; align-items: center; gap: 8px; font: 600 13px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.label i { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 12px var(--amber); }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 28px; border-radius: 14px; font: 600 16px/1 var(--sans); text-decoration: none; transition: transform .2s, box-shadow .2s, background .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-dawn { background: var(--dawn); color: #1a0c06; box-shadow: 0 10px 40px rgba(255,107,90,.35); }
+.btn-dawn:hover { box-shadow: 0 14px 50px rgba(255,107,90,.5); }
+.btn-glass { background: rgba(255,255,255,.06); border: 1px solid var(--line); }
+.btn-glass:hover { background: rgba(255,255,255,.12); }
+
+/* Header */
+header { position: fixed; inset: 0 0 auto; z-index: 40; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+header.scrolled { background: rgba(7,11,29,.82); backdrop-filter: blur(14px); border-color: var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 78px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font: 700 22px/1 var(--display); letter-spacing: -.02em; }
+.brand-dot { width: 34px; height: 34px; border-radius: 50%; background: var(--dawn); box-shadow: 0 0 24px rgba(255,140,80,.6); position: relative; }
+.brand-dot::after { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: var(--night); }
+nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 4px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+nav a { display: block; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 500; font-size: 15px; color: #cdd2ec; }
+nav a:hover { background: rgba(255,255,255,.08); color: #fff; }
+.bar-end { display: flex; gap: 10px; align-items: center; }
+.bar-end .btn { min-height: 46px; padding: 0 20px; border-radius: 12px; font-size: 15px; }
+.menu-btn { display: none; min-height: 46px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.06); color: var(--text); font: 600 15px var(--sans); cursor: pointer; }
+@media (max-width: 1000px) {
+  nav, .bar-end .btn-glass { display: none; }
+  .menu-btn { display: inline-flex; align-items: center; }
+  header.open { background: var(--night); }
+  header.open nav { display: block; position: absolute; top: 100%; left: 0; right: 0; background: var(--night); border-bottom: 1px solid var(--line); padding: 8px 20px 24px; }
+  header.open nav ul { flex-direction: column; background: none; border: 0; }
+  header.open nav a { font: 700 28px var(--display); padding: 12px 0; }
+}
+@media (max-width: 480px) { .bar-end .btn-dawn { display: none; } }
+@media (max-width: 760px) { .sun { display: none; } .hero { background: radial-gradient(90% 45% at 100% 100%, rgba(255,107,90,.45), transparent 70%), radial-gradient(70% 35% at 100% 0%, rgba(141,107,255,.35), transparent 70%); } }
+
+/* Hero */
+.hero { position: relative; min-height: 100vh; display: grid; align-items: center; padding: 140px 0 90px; overflow: hidden; isolation: isolate; }
+.sun { position: absolute; z-index: -1; width: min(860px, 120vw); aspect-ratio: 1; right: -26%; top: 50%; transform: translateY(-50%); border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffd48a 0%, #ff8a5c 22%, #b453c9 46%, rgba(80,50,180,.35) 62%, transparent 72%); filter: blur(6px); animation: rise 9s ease-in-out infinite alternate; }
+@keyframes rise { from { transform: translateY(-46%) scale(.97); } to { transform: translateY(-54%) scale(1.03); } }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--night) 30%, rgba(7,11,29,.35) 65%, transparent), radial-gradient(1px 1px at 20% 30%, #fff8 50%, transparent), radial-gradient(1px 1px at 70% 80%, #fff6 50%, transparent), radial-gradient(1px 1px at 40% 70%, #fff5 50%, transparent), radial-gradient(1px 1px at 85% 20%, #fff7 50%, transparent); }
+.hero::after { content: ""; position: absolute; inset: auto 0 0; height: 220px; z-index: -1; background: linear-gradient(transparent, var(--night)); }
+.hero h1 { font: 800 clamp(54px, 8.4vw, 128px)/.9 var(--display); letter-spacing: -.045em; margin: 26px 0 0; max-width: 6.4em; }
+.hero h1 .serif { font-size: 1.04em; }
+.hero p { max-width: 33em; font-size: clamp(17px, 1.5vw, 20px); color: #c6cbe6; margin: 30px 0 38px; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-proof { margin-top: 64px; display: flex; flex-wrap: wrap; gap: 14px; }
+.proof { padding: 14px 18px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid var(--line); backdrop-filter: blur(8px); font-size: 14px; color: var(--muted); }
+.proof b { display: block; font: 700 22px var(--display); color: var(--text); letter-spacing: -.02em; }
+
+/* Marquee */
+.marquee { border-block: 1px solid var(--line); overflow: hidden; padding: 22px 0; background: var(--night-2); }
+.track { display: flex; gap: 48px; width: max-content; animation: slide 60s linear infinite; }
+.track span { font: 600 26px/1 var(--display); letter-spacing: -.02em; color: #5c6591; white-space: nowrap; }
+.track span::after { content: "✦"; margin-left: 48px; color: var(--amber); font-size: 18px; vertical-align: middle; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* Sections */
+section.block { padding: clamp(80px, 11vw, 150px) 0; position: relative; }
+.head { max-width: 860px; margin-bottom: 56px; }
+.head h2 { font: 700 clamp(42px, 6vw, 88px)/.95 var(--display); letter-spacing: -.04em; margin: 20px 0 22px; }
+.head p { color: var(--muted); font-size: 19px; max-width: 36em; margin: 0; }
+
+/* Bento of programmes */
+.bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+.tile { position: relative; overflow: hidden; border-radius: 26px; background: var(--night-2); border: 1px solid var(--line); padding: 34px; }
+.tile h3 { font: 700 36px/1 var(--display); letter-spacing: -.03em; margin: 0 0 12px; }
+.tile p { color: var(--muted); margin: 0; }
+.tile .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+.tile .meta span { font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--line); color: #cdd2ec; }
+.tile .level { font: 700 96px/.8 var(--display); letter-spacing: -.06em; position: absolute; right: 24px; top: 18px; opacity: .14; }
+.tile a.more { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; font-weight: 600; text-decoration: none; }
+.tile a.more:hover { color: var(--amber); }
+.t1 { grid-column: span 5; min-height: 380px; display: flex; flex-direction: column; justify-content: flex-end; }
+.t2 { grid-column: span 7; min-height: 380px; display: flex; flex-direction: column; justify-content: flex-end; background: radial-gradient(circle at 90% 10%, rgba(255,107,90,.45), transparent 50%), radial-gradient(circle at 70% 90%, rgba(141,107,255,.4), transparent 55%), var(--night-3); }
+.t3 { grid-column: span 7; min-height: 340px; display: flex; flex-direction: column; justify-content: flex-end; }
+.t4 { grid-column: span 5; min-height: 340px; background: var(--dawn); color: #1a0c06; display: flex; flex-direction: column; justify-content: space-between; }
+.t4 p { color: #3a1d10; }
+.t4 blockquote { margin: 0; font: italic 400 clamp(30px, 3vw, 42px)/1.12 var(--serif); }
+.t4 cite { font: 600 13px var(--sans); letter-spacing: .08em; text-transform: uppercase; font-style: normal; }
+@media (max-width: 960px) { .t1, .t2, .t3, .t4 { grid-column: span 12; min-height: 300px; } }
+
+/* Study */
+.study { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.mode { border-radius: 26px; padding: 40px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,.04), transparent); }
+.mode .icon { width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; background: rgba(255,181,71,.12); color: var(--amber); margin-bottom: 28px; }
+.mode.online .icon { background: rgba(141,107,255,.14); color: #b7a3ff; }
+.mode h3 { font: 700 34px/1 var(--display); letter-spacing: -.03em; margin: 0 0 8px; }
+.mode .when { color: var(--amber); font-weight: 600; }
+.mode.online .when { color: #b7a3ff; }
+.mode ul { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
+.mode li { display: flex; gap: 12px; color: #cdd2ec; }
+.mode li::before { content: "→"; color: var(--muted); }
+.stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.stack span { font-size: 13px; padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,.06); color: #cdd2ec; }
+@media (max-width: 860px) { .study { grid-template-columns: 1fr; } .mode { padding: 30px 24px; } }
+
+/* Steps */
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; counter-reset: s; }
+.step { counter-increment: s; padding: 28px 24px 30px; border-radius: 22px; background: var(--night-2); border: 1px solid var(--line); position: relative; overflow: hidden; }
+.step::before { content: "0" counter(s); display: block; font: 700 15px var(--display); color: var(--amber); margin-bottom: 40px; }
+.step::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--dawn); transform-origin: left; transform: scaleX(calc(var(--n) / 5)); }
+.step h3 { font: 700 24px/1.05 var(--display); letter-spacing: -.02em; margin: 0 0 8px; }
+.step p { margin: 0; color: var(--muted); font-size: 15px; }
+@media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+
+/* Courses */
+.courses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.col h3 { font: 700 22px var(--display); letter-spacing: -.02em; margin: 0 0 14px; display: flex; justify-content: space-between; }
+.col h3 small { font: 500 14px var(--sans); color: var(--muted); }
+.col ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.col li { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); color: #dfe2f4; transition: padding .2s, color .2s; }
+.col li:hover { padding-left: 8px; color: #fff; }
+.col li b { font: 600 13px/1.8 var(--sans); color: var(--muted); min-width: 64px; }
+@media (max-width: 900px) { .courses { grid-template-columns: 1fr; gap: 36px; } }
+
+/* Values */
+.values { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+.value { padding: 34px 28px 10px 0; }
+.value + .value { padding-left: 28px; border-left: 1px solid var(--line); }
+.value h3 { font: 700 30px var(--display); letter-spacing: -.03em; margin: 0 0 10px; }
+.value p { margin: 0; color: var(--muted); }
+@media (max-width: 900px) { .values { grid-template-columns: 1fr 1fr; } .value:nth-child(3) { border-left: 0; padding-left: 0; } }
+@media (max-width: 520px) { .values { grid-template-columns: 1fr; } .value + .value { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); } }
+
+/* Give + FAQ */
+.duo { display: grid; grid-template-columns: .9fr 1.1fr; gap: 18px; }
+.give { border-radius: 26px; padding: 44px; background: radial-gradient(circle at 100% 0%, rgba(255,181,71,.35), transparent 55%), var(--night-3); border: 1px solid var(--line); }
+.give h2 { font: 700 clamp(36px, 4vw, 54px)/1 var(--display); letter-spacing: -.035em; margin: 18px 0 16px; }
+.give p { color: #c6cbe6; margin: 0 0 30px; }
+.faq { border-radius: 26px; padding: 30px 40px; background: var(--night-2); border: 1px solid var(--line); }
+details { border-bottom: 1px solid var(--line); }
+details:last-child { border-bottom: 0; }
+summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 20px; padding: 24px 0; font: 600 21px/1.3 var(--display); letter-spacing: -.01em; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "↓"; color: var(--amber); transition: transform .2s; }
+details[open] summary::after { transform: rotate(180deg); }
+details p { margin: 0 0 24px; color: var(--muted); }
+@media (max-width: 900px) { .duo { grid-template-columns: 1fr; } .give, .faq { padding: 30px 24px; } }
+
+/* Apply */
+.apply { position: relative; overflow: hidden; text-align: center; padding: clamp(110px, 14vw, 200px) 0; isolation: isolate; }
+.apply::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: -60%; width: 1200px; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, #ffb547 0%, #ff6b5a 18%, #8d6bff 36%, transparent 60%); opacity: .75; filter: blur(10px); }
+.apply h2 { font: 800 clamp(52px, 8.6vw, 136px)/.9 var(--display); letter-spacing: -.05em; margin: 22px auto 26px; max-width: 10em; }
+.apply p { font-size: 20px; color: #d7dbf0; max-width: 32em; margin: 0 auto 40px; }
+.apply .hero-actions { justify-content: center; }
+
+footer { border-top: 1px solid var(--line); padding: 64px 0 36px; font-size: 15px; background: var(--night); }
+.foot { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 36px; }
+footer h4 { margin: 0 0 14px; font: 600 12px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+footer a { text-decoration: none; color: #cdd2ec; }
+footer a:hover { color: var(--amber); }
+.big-name { margin-top: 64px; font: 800 clamp(48px, 12vw, 190px)/.8 var(--display); letter-spacing: -.06em; color: #10173a; user-select: none; }
+.fine { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 13px; margin-top: 24px; }
+@media (max-width: 860px) { .foot { grid-template-columns: 1fr 1fr; } }
+
+.proposal-tag { position: fixed; right: 16px; bottom: 16px; z-index: 50; background: #fff; color: var(--night); font: 600 12px/1 var(--sans); padding: 12px 16px; border-radius: 12px; text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+</style>
+</head>
+<body>
+<a class="proposal-tag" href="index.html">← Design C of 5 · Into the Light</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#" aria-label="Teleios Bible School, home"><span class="brand-dot" aria-hidden="true"></span>teleios</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#programmes">Programmes</a></li>
+        <li><a href="#study">Online &amp; campus</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#give">Give</a></li>
+      </ul>
+    </nav>
+    <div class="bar-end">
+      <a class="btn btn-glass" href="#">Student login</a>
+      <a class="btn btn-dawn" href="#apply">Apply now</a>
+      <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="label"><i></i>January 2027 intake · Applications open</span>
+      <h1 id="hero-title">Grow up into <span class="serif glow-text">Him</span> in all things.</h1>
+      <p>Teleios Bible School is for believers who want more than Sunday. Go deep in the Word, be filled with the Spirit and get equipped to lead, on campus in Lagos or live online.</p>
+      <div class="hero-actions">
+        <a class="btn btn-dawn" href="#apply">Apply for January →</a>
+        <a class="btn btn-glass" href="#programmes">Find your programme</a>
+      </div>
+      <div class="hero-proof">
+        <div class="proof"><b>3 programmes</b>Foundations to leadership</div>
+        <div class="proof"><b>17 courses</b>One clear path</div>
+        <div class="proof"><b>Live + recorded</b>Study from anywhere</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Old Testament Survey</span><span>Systematic Theology</span><span>Prayer and the Spirit-filled Life</span><span>Preaching and Teaching</span><span>Servant Leadership</span><span>Evangelism and Missions</span><span>Church Planting and Growth</span><span>How to Study the Bible</span>
+      <span>Old Testament Survey</span><span>Systematic Theology</span><span>Prayer and the Spirit-filled Life</span><span>Preaching and Teaching</span><span>Servant Leadership</span><span>Evangelism and Missions</span><span>Church Planting and Growth</span><span>How to Study the Bible</span>
+    </div>
+  </div>
+
+  <section class="block" id="programmes" aria-labelledby="programmes-title">
+    <div class="wrap">
+      <div class="head">
+        <span class="label"><i></i>Programmes</span>
+        <h2 id="programmes-title">From milk to <span class="serif glow-text">meat</span>.</h2>
+        <p>Start with the foundations, go deeper in ministry, then step into leadership. Three programmes, one journey to maturity.</p>
+      </div>
+      <div class="bento">
+        <article class="tile t1">
+          <span class="level" aria-hidden="true">01</span>
+          <h3>Foundations Certificate</h3>
+          <p>Know the Bible, build a life of prayer and grow strong in the faith.</p>
+          <div class="meta"><span>6 months</span><span>6 courses</span><span>Certificate</span></div>
+          <a class="more" href="#courses">See courses →</a>
+        </article>
+        <article class="tile t2">
+          <span class="level" aria-hidden="true">02</span>
+          <h3>Diploma in Ministry</h3>
+          <p>Theology, the Holy Spirit, preaching, missions and pastoral care: everything you need to serve well.</p>
+          <div class="meta"><span>1 year</span><span>6 courses</span><span>Diploma</span></div>
+          <a class="more" href="#courses">See courses →</a>
+        </article>
+        <article class="tile t3">
+          <span class="level" aria-hidden="true">03</span>
+          <h3>Advanced Leadership</h3>
+          <p>Lead teams, plant churches and steward resources with integrity, then prove it in a mentored practicum.</p>
+          <div class="meta"><span>6 months</span><span>5 courses</span><span>Advanced Diploma</span></div>
+          <a class="more" href="#courses">See courses →</a>
+        </article>
+        <article class="tile t4">
+          <blockquote>“Strong meat belongeth to them that are of full age.”</blockquote>
+          <div><cite>Hebrews 5:14</cite><p style="margin-top:10px">“Full age” is <i>teleios</i>: mature, complete. That is who we train you to become.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="study" aria-labelledby="study-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <span class="label"><i></i>How you study</span>
+        <h2 id="study-title">In the room or <span class="serif glow-text">on your phone</span>.</h2>
+        <p>Same teachers, same courses, same award. Pick what fits your life this season.</p>
+      </div>
+      <div class="study">
+        <article class="mode">
+          <span class="icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/></svg></span>
+          <h3>On campus</h3>
+          <span class="when">Every Saturday · Lagos</span>
+          <ul><li>Teaching, worship and prayer in one room</li><li>Monthly hands-on ministry practicum</li><li>Mentoring groups after class</li></ul>
+        </article>
+        <article class="mode online">
+          <span class="icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span>
+          <h3>Online</h3>
+          <span class="when">Live, or whenever you can</span>
+          <ul><li>Join the live class from anywhere</li><li>Catch up with every recording</li><li>Notes and quick quizzes for each unit</li></ul>
+          <div class="stack"><span>Google Meet</span><span>YouTube</span><span>Google Drive</span><span>Google Forms</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="steps-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <span class="label"><i></i>The journey</span>
+        <h2 id="steps-title">Five steps from <span class="serif glow-text">curious</span> to commissioned.</h2>
+      </div>
+      <div class="steps">
+        <div class="step" style="--n:1"><h3>Apply</h3><p>Five minutes online. Tell us your story.</p></div>
+        <div class="step" style="--n:2"><h3>Orientation</h3><p>Meet the team and your class before term.</p></div>
+        <div class="step" style="--n:3"><h3>Study</h3><p>Weekly classes, notes and recordings.</p></div>
+        <div class="step" style="--n:4"><h3>Serve</h3><p>Hands-on ministry with a mentor.</p></div>
+        <div class="step" style="--n:5"><h3>Graduate</h3><p>Receive your award. Go again.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="courses" aria-labelledby="courses-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <span class="label"><i></i>Course outline</span>
+        <h2 id="courses-title">Seventeen courses. <span class="serif glow-text">Zero</span> fluff.</h2>
+        <p>Every course is split into short units, each with a live class, notes and a recording.</p>
+      </div>
+      <div class="courses">
+        <div class="col"><h3>Foundations <small>6 courses</small></h3><ol><li><b>TBS101</b>Old Testament Survey</li><li><b>TBS102</b>New Testament Survey</li><li><b>TBS103</b>Foundations of Faith</li><li><b>TBS104</b>Prayer and the Spirit-filled Life</li><li><b>TBS105</b>How to Study the Bible</li><li><b>TBS106</b>Christian Character and Discipleship</li></ol></div>
+        <div class="col"><h3>Ministry <small>6 courses</small></h3><ol><li><b>TBS201</b>Systematic Theology</li><li><b>TBS202</b>The Person and Work of the Holy Spirit</li><li><b>TBS203</b>Evangelism and Missions</li><li><b>TBS204</b>Preaching and Teaching</li><li><b>TBS205</b>Pastoral Care and Counselling</li><li><b>TBS206</b>Church History</li></ol></div>
+        <div class="col"><h3>Leadership <small>5 courses</small></h3><ol><li><b>TBS301</b>Servant Leadership</li><li><b>TBS302</b>Church Planting and Growth</li><li><b>TBS303</b>Kingdom Stewardship</li><li><b>TBS304</b>Ministry Practicum</li><li><b>TBS305</b>Capstone Project</li></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="about" aria-labelledby="about-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <span class="label"><i></i>What drives us</span>
+        <h2 id="about-title">Mature means <span class="serif glow-text"><span style="white-space:nowrap">Christ-like</span></span>.</h2>
+        <p>We exist to bring believers to maturity in Christ: people who know the Word, walk in the Spirit and change their world.</p>
+      </div>
+      <div class="values">
+        <div class="value"><h3>The Word</h3><p>Scripture is the foundation of every class and every life.</p></div>
+        <div class="value"><h3>The Spirit</h3><p>We teach, pray and minister in the power of the Holy Spirit.</p></div>
+        <div class="value"><h3>Character</h3><p>Knowledge matters. Who you become matters more.</p></div>
+        <div class="value"><h3>Mission</h3><p>Trained to reach your city and the nations.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="give" aria-label="Give and questions" style="padding-top:0">
+    <div class="wrap duo">
+      <div class="give">
+        <span class="label"><i></i>Partner with us</span>
+        <h2>Fuel the next generation of leaders.</h2>
+        <p>Your gift helps train believers and leaders who know the Word, walk in the Spirit and serve their communities.</p>
+        <a class="btn btn-dawn" href="#">Ways to give</a>
+      </div>
+      <div class="faq">
+        <details open><summary>Which programme should I start with?</summary><p>Most students start with the Foundations Certificate. Each programme builds on the one before it, so you can go on to the Diploma in Ministry and then Advanced Leadership.</p></details>
+        <details><summary>Can I study online?</summary><p>Yes. Online students join the live classes, watch the recordings and use the notes from the student area.</p></details>
+        <details><summary>How do I apply?</summary><p>Apply online in about five minutes. We will contact you about orientation and the next steps.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="apply" id="apply" aria-labelledby="apply-title">
+    <div class="wrap">
+      <span class="label"><i></i>January 2027 intake</span>
+      <h2 id="apply-title">Step into the <span class="serif">light</span>.</h2>
+      <p>“The path of the just is as the shining light, that shineth more and more unto the perfect day.” Proverbs 4:18</p>
+      <div class="hero-actions">
+        <a class="btn btn-dawn" href="#">Start your application →</a>
+        <a class="btn btn-glass" href="#">Book an information session</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><h4>Teleios Bible School</h4><p style="margin:0;color:#cdd2ec;max-width:24em">Training believers and leaders for maturity in Christ. Lagos, Nigeria, and online.</p></div>
+      <div><h4>Study</h4><ul><li><a href="#programmes">Programmes</a></li><li><a href="#courses">Course outline</a></li><li><a href="#study">Online classes</a></li><li><a href="#apply">Apply</a></li></ul></div>
+      <div><h4>School</h4><ul><li><a href="#about">About</a></li><li><a href="#give">Give</a></li><li><a href="#">Contact</a></li><li><a href="#">Privacy</a></li></ul></div>
+      <div><h4>Students</h4><ul><li><a href="#">Student login</a></li><li><a href="#">Pay fees</a></li><li><a href="#">Class schedule</a></li></ul></div>
+    </div>
+    <div class="big-name" aria-hidden="true">teleios</div>
+    <div class="fine"><span>© Teleios Bible School</span><span>Grow up into Him · Ephesians 4:15</span></div>
+  </div>
+</footer>
+
+<script>
+  const header = document.querySelector("header");
+  const menuButton = document.querySelector(".menu-btn");
+  function updateHeader() { header.classList.toggle("scrolled", window.scrollY > 20); }
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  menuButton.addEventListener("click", () => {
+    const isOpen = header.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+  });
+  header.querySelectorAll("nav a").forEach((link) => {
+    link.addEventListener("click", () => {
+      header.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+    });
+  });
+</script>
+</body>
+</html>
